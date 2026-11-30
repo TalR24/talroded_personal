@@ -7,3 +7,7 @@ cover_letter_*.pdf
 
 # macOS
 .DS_Store
+
+# Local reports and source images (kept on disk, not published)
+copy_reports/
+tal_govtech_2026_conference_pic.png
