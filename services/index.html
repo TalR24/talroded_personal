@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://talroded.nycuriosity.com/services/og_card_studio.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/style.css?v=12">
+  <link rel="stylesheet" href="../assets/style.css?v=13">
   <style>
     /* studio badge on the hero */
     .svc-badge {
@@ -27,7 +27,7 @@
       font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.09em; color: var(--blue);
       background: var(--blue-light); border: 1px solid var(--blue-mid);
-      border-radius: 20px; padding: 5px 13px; margin-bottom: 4px;
+      border-radius: var(--b-radius-pill); padding: 5px 13px; margin-bottom: 4px;
     }
     .svc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
     .svc-logo { display: block; margin-bottom: 18px; width: 300px; max-width: 100%; height: auto; }
@@ -42,7 +42,7 @@
     .svc-audience { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .svc-aud {
       font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; color: var(--text-mid);
-      border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--b-radius-sm); padding: 6px 11px; background: var(--surface);
     }
 
     /* offerings grid */
@@ -58,10 +58,10 @@
     .svc-card.has-photo { flex-direction: row; gap: 26px; align-items: center; }
     .svc-card.has-photo .svc-body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
     .svc-photo { flex: 0 0 280px; margin: 0; }
-    .svc-photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .svc-photo img { display: block; width: 100%; height: auto; border-radius: var(--b-radius); }
     .svc-photo figcaption { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--text-faint); margin-top: 6px; }
     .svc-ico {
-      width: 40px; height: 40px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: var(--b-radius); display: flex; align-items: center; justify-content: center;
       background: var(--b-tangerine); color: var(--b-surface); margin-bottom: 14px;
     }
     .svc-card:nth-child(3n+2) .svc-ico { background: var(--b-lightblue); color: var(--b-ink); }
@@ -136,7 +136,7 @@
 
     /* CTA */
     .svc-cta {
-      background: var(--dark); border-radius: 14px; padding: clamp(30px, 5vw, 48px);
+      background: var(--dark); border-radius: var(--b-radius); padding: clamp(30px, 5vw, 48px);
       text-align: center; position: relative; overflow: hidden;
     }
     .svc-cta h2 { font-family: var(--b-display); font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 400; color: #fff; margin-bottom: 12px; position: relative; }
@@ -144,7 +144,7 @@
     .svc-cta .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
     .btn-primary, .btn-ghost {
       font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82rem; font-weight: 600; text-decoration: none;
-      padding: 12px 22px; border-radius: 8px; transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--b-radius-sm); transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px;
     }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover { background: var(--blue-hover); }
@@ -154,10 +154,10 @@
     .svc-formwrap iframe { display: block; min-height: 400px; border: 0; }
     .svc-formwrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: clamp(10px, 2vw, 20px); }
     .svc-hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-    .btn-outline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 11px 21px; border-radius: 8px; border: 1px solid var(--blue-mid); color: var(--blue); background: var(--surface); transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-outline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 11px 21px; border-radius: var(--b-radius-sm); border: 1px solid var(--blue-mid); color: var(--blue); background: var(--surface); transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px; }
     .btn-outline:hover { border-color: var(--blue); background: var(--blue-light); }
     .svc-cited { display: flex; flex-wrap: wrap; gap: 10px; }
-    .svc-cited a { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 8px 13px; background: var(--surface); }
+    .svc-cited a { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); text-decoration: none; border: 1px solid var(--border); border-radius: var(--b-radius-sm); padding: 8px 13px; background: var(--surface); }
     .svc-cited a:hover { border-color: var(--blue-mid); color: var(--blue); }
     .svc-cited a span { color: var(--text-faint); font-weight: 400; }
     .svc-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }

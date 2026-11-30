@@ -100,7 +100,7 @@ header {
   color: rgba(255,255,255,0.55);
   text-decoration: none;
   padding: 5px 10px;
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   transition: color 0.15s, background 0.15s;
 }
 .header-nav a:hover, .header-nav a.active {
@@ -122,7 +122,7 @@ header {
   padding: 0;
   background: transparent;
   border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   color: rgba(255,255,255,0.85);
   cursor: pointer;
 }
@@ -139,7 +139,7 @@ header {
   text-decoration: none;
   padding: 5px 10px;
   border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 .header-icon-link:hover {
@@ -155,7 +155,7 @@ header {
   background: #fff;
   text-decoration: none;
   padding: 6px 13px;
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   transition: background 0.15s;
 }
 .header-cta:hover { background: var(--blue-light); }
@@ -179,7 +179,7 @@ header {
   text-decoration: none;
   padding: 5px 11px;
   border: 1px solid rgba(37, 99, 235, 0.4);
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 .footer-support:hover {
@@ -322,7 +322,7 @@ header {
   color: var(--blue);
   background: var(--blue-light);
   border: 1px solid var(--blue-mid);
-  border-radius: 4px;
+  border-radius: var(--b-radius-sm);
   padding: 2px 7px;
 }
 .writing-date {
@@ -345,7 +345,7 @@ header {
   gap: 7px;
   padding: 10px 14px;
   background: var(--bg);
-  border-radius: 7px;
+  border-radius: var(--b-radius-sm);
   border: 1px solid var(--border);
   margin-bottom: 14px;
 }
@@ -426,7 +426,7 @@ header {
   color: var(--text-mid);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--b-radius-pill);
   padding: 5px 12px 5px 8px;
 }
 .beat-bullet {
@@ -617,7 +617,7 @@ main {
   color: var(--text-muted);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--b-radius-sm);
   padding: 6px 13px;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s, background 0.15s;
@@ -665,7 +665,7 @@ main {
   color: var(--text-faint);
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--b-radius-sm);
   padding: 2px 6px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -700,7 +700,7 @@ main {
   background: var(--blue-light);
   color: var(--blue);
   border: 1px solid var(--blue-mid);
-  border-radius: 4px;
+  border-radius: var(--b-radius-sm);
   padding: 3px 8px;
 }
 .skill-tag.neutral {
@@ -720,7 +720,7 @@ main {
   color: var(--text-muted);
   text-decoration: none;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: var(--b-radius-sm);
   border: 1px solid transparent;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
@@ -731,7 +731,7 @@ main {
 }
 .connect-icon {
   width: 30px; height: 30px;
-  border-radius: 7px;
+  border-radius: var(--b-radius-sm);
   background: var(--bg);
   border: 1px solid var(--border);
   display: flex;
@@ -810,7 +810,7 @@ main {
   color: var(--text-mid);
   text-decoration: none;
   padding: 4px 9px;
-  border-radius: 20px;
+  border-radius: var(--b-radius-pill);
   border: 1px solid var(--border);
   white-space: nowrap;
   transition: color 0.15s, background 0.15s, border-color 0.15s;
