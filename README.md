@@ -18,7 +18,7 @@ Last refreshed: Oct 3 2026
 | `assets/` | `style.css` (all shared styling), `brand.css` (brand tokens), `brand/` (wordmark SVGs) |
 | `scripts/` | `sync_posts.py`, `copy_check.py` |
 | `profile_facts.json` | Source of truth for every public fact about Tal (see Copy currency) |
-| `copy_reports/` | Weekly copy check outputs; `latest.md` is the newest |
+| `copy_reports/` | Copy check outputs from local runs; gitignored since Dec 1 2026 (on disk only), `latest.md` is the newest |
 | `.github/workflows/` | `copy_check.yml` |
 | `.claude/skills/` | `sync-nycuriosity.md`, the post sync workflow for Claude Code |
 | root files | `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, `og_card.png` (1200×630 link preview), favicons, logo and photo images |
@@ -50,7 +50,7 @@ This regenerates the sitemap, `llms.txt` and the JSON-LD together. Run it after 
 1. Refreshes live numbers (fiscal records, obligations, laws, State Capacity orgs) and rewrites every embedded number listed in `embedded_numbers` (for example the "View all 74 posts" link). These fixes are mechanical.
 2. Reconciles post counts through `sync_posts.py` (skipped with `--ci`, because Substack blocks GitHub Actions IPs).
 3. Scans pages for banned strings, stale descriptors and em dashes. These are reported for a human, never auto-fixed.
-4. Writes `copy_reports/copy_check_YYYY-MM-DD.md` and `copy_reports/latest.md`.
+4. Writes `copy_reports/copy_check_YYYY-MM-DD.md` and `copy_reports/latest.md` (gitignored; the Action's report is in its run log, and flagged items go to the open `copy-check` issue).
 
 Flags: `--ci`, `--strict` (exit 1 on prose flags), `--no-write` (report only).
 
