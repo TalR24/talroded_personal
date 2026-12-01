@@ -33,11 +33,13 @@ jobs:
       - name: Run copy check
         run: python3 scripts/copy_check.py --ci
 
-      - name: Commit number fixes and report
+      - name: Commit number fixes
+        # copy_reports/ is gitignored (reports stay on the runner; the job log
+        # and the issue step below carry them), so it is not staged here.
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html about/index.html resume/index.html services/index.html writing/index.html profile_facts.json copy_reports/
+          git add index.html about/index.html resume/index.html services/index.html writing/index.html profile_facts.json
           if git diff --staged --quiet; then
             echo "No changes."
           else
@@ -60,5 +62,5 @@ jobs:
             gh issue comment "$EXISTING" --body "$(date -u +%Y-%m-%d) run:"$'\n\n'"$BODY"
           else
             gh label create copy-check --color E7DDCE --description "Weekly copy currency check" 2>/dev/null || true
-            gh issue create --title "Copy check: items needing a human ($(date -u +%Y-%m-%d))" --label copy-check --body "$BODY"$'\n\n'"Full report: copy_reports/latest.md"
+            gh issue create --title "Copy check: items needing a human ($(date -u +%Y-%m-%d))" --label copy-check --body "$BODY"$'\n\n'"Full report: the Run copy check step in this run's log ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
           fi
