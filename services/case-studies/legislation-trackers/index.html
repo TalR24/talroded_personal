@@ -98,7 +98,7 @@
 <div class="page-hero">
   <div class="page-hero-inner">
     <p class="cs-kicker">Case study · Interactive tracker</p>
-    <h1>What 2,147 NYC Council laws cost, require and allow</h1>
+    <h1>What 2,147 NYC Council laws cost, require, and allow</h1>
     <p class="cs-sub">The Council enacted 2,147 local laws between February 2014 and September 2026, about 170 a year. Each one carries a price and a list of jobs for city agencies, recorded in PDFs and Legistar pages with no public tracker of what happened after the vote. I built three public trackers that read every one of them.</p>
     <div class="cs-btns">
       <a class="primary" href="https://data.nycuriosity.com/tools/legislation/" target="_blank" rel="noopener">Explore the trackers ↗</a>
@@ -119,22 +119,22 @@
       <p class="section-label">What I built</p>
       <h2 class="section-title">Three trackers and two sets of profiles, <em>refreshed every month</em></h2>
       <div class="cs-body"><ul>
-<li><strong>Fiscal Impacts</strong>: the annual cost of each bill once fully in effect, by agency, sponsor and year, from the Council Finance Division's fiscal impact statements.</li>
-<li><strong>Obligations</strong>: every report, rule, program and deadline a law requires of an agency, with a checklist per law and each report's filing status from the city's public records portal (DORIS).</li>
-<li><strong>Powers</strong>: every power a law grants an agency, such as rulemaking, permits and enforcement, kept apart from the duties.</li>
-<li><strong>Agency profiles</strong>: the three trackers for each agency next to its budget, headcount, payroll and capital projects from NYC Open Data.</li>
-<li><strong>Council member profiles</strong>: the laws each member wrote, how they voted, their committees and attendance, and their district's 311 requests.</li>
+<li><strong>Fiscal Impacts</strong>: the annual cost of each bill once fully in effect, by agency, sponsor, and year, from the Council Finance Division's fiscal impact statements.</li>
+<li><strong>Obligations</strong>: every report, rule, program, and deadline a law requires of an agency, with a checklist per law and each report's filing status from the city's public records portal (DORIS).</li>
+<li><strong>Powers</strong>: every power a law grants an agency, such as rulemaking, permits, and enforcement, kept apart from the duties.</li>
+<li><strong>Agency profiles</strong>: the three trackers for each agency next to its budget, headcount, payroll, and capital projects from NYC Open Data.</li>
+<li><strong>Council member profiles</strong>: the laws each member wrote, how they voted, their committees, and attendance, and their district's 311 requests.</li>
 </ul>
-<p>Members of the site can ask the trackers questions and get answers that cite every record used, get a monthly email when a new law, fiscal estimate, deadline or overdue report touches what they follow, print a brief for any of the 51 council districts, and keep a watchlist of the agencies, council members and laws they pin. <a href="https://data.nycuriosity.com/tools/legislation/">Explore the trackers</a>.</p></div>
+<p>Members of the site can ask the trackers questions and get answers that cite every record used, get a monthly email when a new law, fiscal estimate, deadline, or overdue report touches what they follow, print a brief for any of the 51 council districts, and keep a watchlist of the agencies, council members, and laws they pin. <a href="https://data.nycuriosity.com/tools/legislation/">Explore the trackers</a>.</p></div>
     </section>
 
     <section class="section">
       <p class="section-label">How it works</p>
       <h2 class="section-title">Every number traces back to <em>a quoted line of law</em></h2>
-      <div class="cs-body"><p>A pipeline pulls each enacted law and its fiscal impact statement from the Council's Legistar system. A language model (Claude Haiku) reads each document and returns structured data, and code does everything after that: totals, sorting, joins and checks.</p>
+      <div class="cs-body"><p>A pipeline pulls each enacted law and its fiscal impact statement from the Council's Legistar system. A language model (Claude Haiku) reads each document and returns structured data, and code does everything after that: totals, sorting, joins, and checks.</p>
 <ul>
 <li>Every duty and power carries the exact sentence it came from; 98.6% of duty quotes match the law text word for word.</li>
-<li>Code rules and the model's own label decide whether a provision is a duty, a power or neither; on a blind check of 90 provisions neither method was tuned on, the sort was right 86 times.</li>
+<li>Code rules and the model's own label decide whether a provision is a duty, a power, or neither; on a blind check of 90 provisions neither method was tuned on, the sort was right 86 times.</li>
 <li>Validators reject totals that break accounting rules, and every change goes through a blind re-check against the source documents before it ships.</li>
 <li>A monthly automated job adds new laws, re-reads statements that changed, and refreshes the agency and member data.</li>
 </ul></div>
@@ -143,7 +143,7 @@
     <section class="section">
       <p class="section-label">What a commission like this looks like</p>
       <h2 class="section-title">The same build works on <em>any stack of public records</em></h2>
-      <div class="cs-body"><p>If your organization tracks legislation, contracts, permits or rulings by hand, this is the pattern: pull the records, extract what matters with a checked model, and publish or share a tool that stays current on its own. A first version takes 3 to 5 weeks, followed by a monthly refresh.</p></div>
+      <div class="cs-body"><p>If your organization tracks legislation, contracts, permits, or rulings by hand, this is the pattern: pull the records, extract what matters with a checked model, and publish or share a tool that stays current on its own. A first version takes 3 to 5 weeks, followed by a monthly refresh.</p></div>
     </section>
 
     <section class="section">
