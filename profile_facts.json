@@ -154,13 +154,13 @@
       "display": "exact"
     },
     "fiscal_records": {
-      "value": 488,
+      "value": 491,
       "source": "https://data.nycuriosity.com/tools/legislation/fiscal/data/fiscal_impacts.json",
       "path": "metadata.total_records",
       "display": "exact"
     },
     "local_laws": {
-      "value": 2179,
+      "value": 2183,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/obligations.json",
       "path": "laws.length",
       "display": "exact"
@@ -177,14 +177,14 @@
       "display": "exact"
     },
     "duties": {
-      "value": 8303,
+      "value": 8349,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/obligations.json",
       "path": "obligation_count",
       "display": "floor100plus",
       "note": "obligations.json counts duties only since the Sep 2026 powers split"
     },
     "powers": {
-      "value": 1737,
+      "value": 1761,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/powers.json",
       "path": "power_count",
       "display": "floor100plus"
@@ -375,7 +375,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-01",
+  "numbers_observed": "2026-12-08",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",
