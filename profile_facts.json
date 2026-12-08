@@ -71,7 +71,7 @@
       "since": "2026",
       "current": true,
       "url": "https://blockparty.studio",
-      "note": "Board-count rule retired by Tal on 2026-09-24: counts may be stated. 52 boards in all five boroughs since the Queens, Bronx, and Staten Island boards went live on 2026-11-13 (11 Manhattan, 16 Brooklyn, 12 Queens, 10 Bronx, 3 Staten Island)."
+      "note": "Board-count rule retired by Tal on 2026-09-24: counts may be stated. 52 boards in all five boroughs since the Queens, Bronx, and Staten Island boards went live on 2026-11-13 (11 Manhattan, 16 Brooklyn, 12 Queens, 10 Bronx, 3 Staten Island). Resolutions back to 2000 on every surface (Tal, Dec 8 2026): sustained coverage starts in 2000; the 13 earlier resolutions are a few Manhattan CB6 archive documents and one misdated Manhattan CB4 file, so never say 1984 or four decades."
     },
     {
       "org": "State Capacity Ecosystem",
@@ -143,13 +143,13 @@
   "numbers": {
     "_about": "Live sources are fetched by copy_check.py; 'value' is the last observed value. 'display' rules: exact | floor10plus (330+) | floor100plus (8,200+) | floor1000plus.",
     "posts": {
-      "value": 78,
+      "value": 81,
       "source": "writing_page",
       "display": "exact",
       "note": "NYCuriosity rows in #archive on the writing page; the anonymous Substack API returns only ~23 posts so it is never used for counts"
     },
     "archive_rows": {
-      "value": 79,
+      "value": 82,
       "source": "writing_page",
       "display": "exact"
     },
@@ -356,7 +356,8 @@
         "No employer or education history here (that lives on the personal site and LinkedIn).",
         "Do not add the Wagner co-chair role here.",
         "State Capacity co-organizers are NOT named here; Tal wrote 'with other passionate civic technologists'.",
-        "Ends with a feedback link and the Studio paragraph."
+        "Ends with a feedback link and the Studio paragraph.",
+        "Byline sentence names: Manhattan Institute, Streetsblog NYC, Vital City, Searchlight, Reboot Democracy (Tal, Dec 8 2026)."
       ]
     },
     "sce_about": {
