@@ -166,7 +166,7 @@
       "display": "exact"
     },
     "sce_orgs": {
-      "value": 335,
+      "value": 341,
       "source": "https://statecapacityecosystem.com/data/directory.csv",
       "path": "csv_rows",
       "display": "exact"
@@ -190,7 +190,7 @@
       "display": "floor100plus"
     },
     "bp_resolutions": {
-      "value": 45923,
+      "value": 47879,
       "source": "https://data.nycuriosity.com/tools/community-boards/block-party/data/stats.json",
       "path": "resolutions",
       "display": "exact",
@@ -376,7 +376,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-08",
+  "numbers_observed": "2026-12-09",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",
