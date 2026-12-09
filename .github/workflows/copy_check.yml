@@ -39,7 +39,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html about/index.html resume/index.html services/index.html writing/index.html profile_facts.json
+          # Every tracked page the check rewrote (a fixed list missed services/case-studies/, Dec 9 2026).
+          git add -u -- '*.html' profile_facts.json
           if git diff --staged --quiet; then
             echo "No changes."
           else
