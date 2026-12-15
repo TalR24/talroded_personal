@@ -154,7 +154,7 @@
       "display": "exact"
     },
     "fiscal_records": {
-      "value": 491,
+      "value": 490,
       "source": "https://data.nycuriosity.com/tools/legislation/fiscal/data/fiscal_impacts.json",
       "path": "metadata.total_records",
       "display": "exact"
@@ -177,7 +177,7 @@
       "display": "exact"
     },
     "duties": {
-      "value": 8349,
+      "value": 8494,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/obligations.json",
       "path": "obligation_count",
       "display": "floor100plus",
@@ -190,7 +190,7 @@
       "display": "floor100plus"
     },
     "bp_resolutions": {
-      "value": 47879,
+      "value": 49455,
       "source": "https://data.nycuriosity.com/tools/community-boards/block-party/data/stats.json",
       "path": "resolutions",
       "display": "exact",
@@ -376,7 +376,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-09",
+  "numbers_observed": "2026-12-15",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",
