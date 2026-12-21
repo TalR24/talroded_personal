@@ -190,7 +190,7 @@
       "display": "floor100plus"
     },
     "bp_resolutions": {
-      "value": 49455,
+      "value": 50505,
       "source": "https://data.nycuriosity.com/tools/community-boards/block-party/data/stats.json",
       "path": "resolutions",
       "display": "exact",
@@ -376,7 +376,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-15",
+  "numbers_observed": "2026-12-21",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",
