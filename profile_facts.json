@@ -277,6 +277,11 @@
       "file": "services/case-studies/community-board-knowledge-base/index.html",
       "regex": "<b>([\\d,]+)</b><span>resolutions extracted",
       "fact": "bp_resolutions"
+    },
+    {
+      "file": "index.html",
+      "regex": "<span class=\"stat-big\">([\\d,]+\\+)</span>\\s*<span class=\"stat-desc\">duties that Council laws",
+      "fact": "duties"
     }
   ],
   "banned_strings": [
