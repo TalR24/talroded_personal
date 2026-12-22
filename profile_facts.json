@@ -143,13 +143,13 @@
   "numbers": {
     "_about": "Live sources are fetched by copy_check.py; 'value' is the last observed value. 'display' rules: exact | floor10plus (330+) | floor100plus (8,200+) | floor1000plus.",
     "posts": {
-      "value": 81,
+      "value": 83,
       "source": "writing_page",
       "display": "exact",
       "note": "NYCuriosity rows in #archive on the writing page; the anonymous Substack API returns only ~23 posts so it is never used for counts"
     },
     "archive_rows": {
-      "value": 82,
+      "value": 87,
       "source": "writing_page",
       "display": "exact"
     },
@@ -177,7 +177,7 @@
       "display": "exact"
     },
     "duties": {
-      "value": 8494,
+      "value": 8503,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/obligations.json",
       "path": "obligation_count",
       "display": "floor100plus",
@@ -376,7 +376,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-21",
+  "numbers_observed": "2026-12-22",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",

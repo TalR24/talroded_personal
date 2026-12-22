@@ -13,12 +13,19 @@ The RSS feed is read as a second source (Nov 10 2026): on Nov 5 2026 the public
 archive omitted a live cross-post that the feed carried, and the sync reported
 "no new posts". A post found in either source is inserted.
 
-Run locally only:  python scripts/sync_posts.py
-(Substack blocks GitHub Actions IPs, so the old sync_posts.yml workflow was
-removed Nov 10 2026; copy_check.py runs this script at the session sweep.)
+Runs daily in GitHub Actions (.github/workflows/sync_writing.yml, Dec 22 2026)
+and inside copy_check.py. Substack used to block Actions IPs; a probe on
+Dec 22 2026 read the archive, feed and sitemap from a runner with HTTP 200.
+Either the archive API or the feed is enough. If both fail, or the sitemap
+lists a post the page still lacks, the script exits non-zero so the run fails
+visibly.
+
+Usage: python3 scripts/sync_posts.py [--no-write]
 """
 
+import re
 import sys
+import time
 import html as html_lib
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -32,6 +39,7 @@ except ImportError:
 
 API_URL      = "https://nycuriosity.substack.com/api/v1/archive?sort=new&limit=25"
 FEED_URL     = "https://www.nycuriosity.com/feed"
+SITEMAP_URL  = "https://www.nycuriosity.com/sitemap.xml"
 WRITING_HTML = Path(__file__).parent.parent / "writing" / "index.html"
 ARCHIVE_MARKER = '<div class="archive-list" id="archive">'
 
@@ -123,12 +131,34 @@ def build_entry(link: str, title: str, date_str: str, post_tags=None) -> str:
     )
 
 
+def fetch(url: str, accept: str, tries: int = 3):
+    for i in range(tries):
+        try:
+            resp = requests.get(url, timeout=20, headers={**HEADERS, "Accept": accept})
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException:
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def missing_from_page(html: str) -> list[str]:
+    """Post slugs in Substack's sitemap that the page does not link. Never fatal."""
+    try:
+        slugs = set(re.findall(r"nycuriosity\.com/p/([a-z0-9-]+)", fetch(SITEMAP_URL, "application/xml").text))
+    except Exception as e:
+        print(f"Warning: could not read the sitemap ({e}); completeness not checked.")
+        return []
+    print(f"Sitemap lists {len(slugs)} posts.")
+    return sorted(s for s in slugs if not re.search(r"/p/" + re.escape(s) + r'["?#]', html))
+
+
 # ── RSS feed (second source) ─────────────────────────────────────────────────
 def feed_posts() -> list[dict]:
     """Posts from the RSS feed, shaped like the archive API's items. Never fatal."""
     try:
-        resp = requests.get(FEED_URL, timeout=15, headers={**HEADERS, "Accept": "application/rss+xml"})
-        resp.raise_for_status()
+        resp = fetch(FEED_URL, "application/rss+xml")
         items = ET.fromstring(resp.content).iter("item")
     except Exception as e:
         print(f"Warning: could not read the RSS feed ({e}); archive API only.")
@@ -149,15 +179,10 @@ def main() -> None:
     # Fetch posts via Substack JSON API
     print(f"Fetching {API_URL} …")
     try:
-        resp = requests.get(API_URL, timeout=15, headers=HEADERS)
-        resp.raise_for_status()
+        posts = fetch(API_URL, "application/json").json()
     except Exception as e:
-        # Substack/Cloudflare blocks requests from cloud/CI IP ranges (403).
-        # Run this script locally instead: python scripts/sync_posts.py
-        print(f"Warning: could not fetch posts ({e}). Run locally to sync.")
-        sys.exit(0)
-
-    posts = resp.json()
+        print(f"Warning: archive API unavailable ({e}); using the RSS feed only.")
+        posts = []
     # Since about Nov 2026 the endpoint returns {"posts": [...], "nextCursor": ...}
     # instead of a bare list (paging is by cursor, no longer by offset). The old
     # list handling crashed on it and copy_check logged "no new posts".
@@ -168,7 +193,10 @@ def main() -> None:
     posts = [p for p in posts if isinstance(p, dict)]
     print(f"Found {len(posts)} posts in API response.")
     api_links = {(p.get("canonical_url") or "").strip() for p in posts}
-    extra = [p for p in feed_posts() if p["canonical_url"] and p["canonical_url"] not in api_links]
+    from_feed = feed_posts()
+    if not posts and not from_feed:
+        sys.exit("Both the archive API and the RSS feed are unavailable. Nothing was synced.")
+    extra = [p for p in from_feed if p["canonical_url"] and p["canonical_url"] not in api_links]
     if extra:
         print(f"RSS feed carries {len(extra)} post(s) the archive API omitted.")
     # Newest first across both sources, so inserted rows keep the page's order.
@@ -197,6 +225,7 @@ def main() -> None:
 
     if not new_entries:
         print("No new posts. Nothing to update.")
+        finish(html)
         return
 
     # Insert new entries right after the opening archive div tag (top of list)
@@ -208,11 +237,18 @@ def main() -> None:
     )
 
     if updated_html == html:
-        print("Warning: marker not found in HTML. No changes written.")
-        return
+        sys.exit("Archive marker not found in writing/index.html. No changes written.")
 
-    WRITING_HTML.write_text(updated_html, encoding="utf-8")
+    if "--no-write" not in sys.argv:
+        WRITING_HTML.write_text(updated_html, encoding="utf-8")
     print(f"Done. Added {len(new_entries)} new post(s) to {WRITING_HTML}.")
+    finish(updated_html)
+
+
+def finish(html: str) -> None:
+    missing = missing_from_page(html)
+    if missing:
+        sys.exit(f"MISSING from writing/index.html although Substack's sitemap lists them: {', '.join(missing)}")
 
 
 if __name__ == "__main__":

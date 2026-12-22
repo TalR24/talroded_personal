@@ -2,9 +2,10 @@
 # Refreshes the numbers embedded in the site's copy from their live sources
 # (data.nycuriosity.com, statecapacityecosystem.com), commits those
 # mechanical fixes, and opens or updates a GitHub issue listing anything
-# that needs a human (banned strings, stale descriptors). Substack blocks
-# GitHub Actions IPs, so the post sync and the Substack surfaces are checked
-# at the session sweep instead (python3 scripts/copy_check.py, no --ci).
+# that needs a human (banned strings, stale descriptors, an outside article
+# with no publications entry). It also runs the post and outside-article syncs,
+# which sync_writing.yml runs daily. The other Substack surfaces are checked at
+# the session sweep (python3 scripts/copy_check.py, no --ci).
 name: Copy check
 
 on:
