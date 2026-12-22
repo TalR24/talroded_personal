@@ -5,7 +5,7 @@ description: Use this skill when the user says they published a new post on Subs
 
 # Sync NYCuriosity Posts
 
-When Tal has published a new post, update the writing archive on talroded.nycuriosity.com from a local checkout (`/Users/troded/nycur/personal_website`). Substack blocks GitHub Actions IPs, so this runs locally; the old `sync_posts.yml` workflow was removed Nov 10 2026.
+When Tal has published a new post, update the writing archive on talroded.nycuriosity.com from a local checkout (`/Users/troded/nycur/personal_website`). The weekly `copy_check.yml` Action (Thursdays) also adds new posts on its own; run these steps when Tal wants a post on the site sooner.
 
 ## Steps
 
