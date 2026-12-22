@@ -13,8 +13,7 @@ The RSS feed is read as a second source (Nov 10 2026): on Nov 5 2026 the public
 archive omitted a live cross-post that the feed carried, and the sync reported
 "no new posts". A post found in either source is inserted.
 
-Runs daily in GitHub Actions (.github/workflows/sync_writing.yml, Dec 22 2026)
-and inside copy_check.py. Substack used to block Actions IPs; a probe on
+Runs weekly in GitHub Actions through copy_check.py (Thursdays, Dec 22 2026). Substack used to block Actions IPs; a probe on
 Dec 22 2026 read the archive, feed and sitemap from a runner with HTTP 200.
 Either the archive API or the feed is enough. If both fail, or the sitemap
 lists a post the page still lacks, the script exits non-zero so the run fails

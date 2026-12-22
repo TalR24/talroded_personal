@@ -1,32 +1,25 @@
 #!/usr/bin/env python3
 """
-sync_outside.py: add Tal's articles in other publications to writing/index.html.
+sync_outside.py: list Tal's articles in other publications on writing/index.html.
 
-Runs daily from .github/workflows/sync_writing.yml, after sync_posts.py (Dec 22 2026).
-Two sources:
-  1. The "Policy" section of publications/index.html. An outside article listed there
-     and missing from the writing page is added, whatever its age or outlet. This is how
-     a NEW outlet gets in: add it to publications (or to OUTLETS below).
-  2. Recent articles at the OUTLETS below, accepted only when the article page's OWN
-     byline names Tal. A mention, quote, sidebar or author bio does not count.
+Source: the "Policy" section of publications/index.html. An article listed there and
+missing from the writing page is added. Nothing is searched for at the outlets (Tal,
+Dec 22 2026): he says when he has published somewhere, a session proposes the
+publications entry, and after he approves it this script adds the writing-page row.
 
-An article whose Substack companion post is already listed becomes an "Also at <outlet>"
-tag on that row, not a second row. Articles found here but missing from publications
-(which needs a written summary) are flagged by copy_check.py.
+If the article's Substack companion post is already listed (matched through the RSS
+feed, so the latest 20 posts), it becomes an "Also at <outlet>" tag on that row.
 
 Usage: python3 scripts/sync_outside.py [--no-write]
-Exit 1 only if every outlet failed to load.
 """
 from __future__ import annotations
 
 import html as H
-import json
 import re
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -37,26 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 WRITING = ROOT / "writing" / "index.html"
 PUBS = ROOT / "publications" / "index.html"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NYCuriosity-sync/1.0; +https://talroded.nycuriosity.com)"}
-NAME = r"Tal\s+Roded"
-MAX_AGE_DAYS = 45      # how recent an article must be to be picked up from an outlet
-LASTMOD_DAYS = 10      # sitemap entries changed this recently are opened
-MAX_PAGES = 60         # article pages opened per outlet per run
 CATS = {"statecap": "State Capacity", "infra": "Infrastructure &amp; Streets",
         "policy": "Policy &amp; Economics", "civictech": "Civic Tech", "cb3": "Community Board"}
-
-OUTLETS = [
-    {"name": "Vital City", "host": "vitalcitynyc.org", "kind": "sitemap",
-     "url": "https://www.vitalcitynyc.org/sitemap-posts.xml", "match": r"vitalcitynyc\.org/[^/]+/?$"},
-    {"name": "Searchlight", "host": "searchlight.citizensunion.org", "kind": "wp",
-     "url": "https://searchlight.citizensunion.org/wp-json/wp/v2/posts?per_page=30&_fields=link,date"},
-    {"name": "Streetsblog", "host": "nyc.streetsblog.org", "kind": "feed",
-     "url": "https://nyc.streetsblog.org/author/tal-roded/feed"},
-    {"name": "Manhattan Institute", "host": "manhattan.institute", "kind": "links",
-     "url": "https://manhattan.institute/person/tal-roded", "match": r"https://manhattan\.institute/article/[a-z0-9-]+"},
-    {"name": "Reboot Democracy", "host": "rebootdemocracy.ai", "kind": "sitemap",
-     "url": "https://rebootdemocracy.ai/sitemap.xml", "match": r"rebootdemocracy\.ai/blog/[^/]+/?$"},
-]
-
 
 def get(url: str, tries: int = 3) -> str:
     for i in range(tries):
@@ -85,79 +60,6 @@ def norm(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
 
-def has_own_byline(page: str) -> bool:
-    """True only when the article's own byline names Tal."""
-    for m in re.finditer(r'<meta[^>]+name="(?:author|twitter:data1)"[^>]*>', page):
-        if re.search(NAME, m.group(0)):
-            return True
-    for m in re.finditer(r'"author"\s*:\s*(\[[^\]]*\]|\{[^}]*\})', page):      # JSON-LD
-        if re.search(NAME + r"|/person/tal-roded#person", m.group(1)):
-            return True
-    m = re.search(r'class="bd_single_post_author(?:_image)?"', page)            # Searchlight
-    if m:
-        block = re.split(r"bd_single_post_author_bio|<section|Min Read", page[m.start():m.start() + 1500])[0]
-        return bool(re.search(NAME, re.sub(r"<[^>]+>", " ", block)))
-    return False
-
-
-def published(page: str) -> datetime | None:
-    m = (re.search(r'article:published_time"\s+content="([^"]+)"', page)
-         or re.search(r'"datePublished"\s*:\s*"([^"]+)"', page))
-    if not m:
-        return None
-    try:
-        d = datetime.fromisoformat(re.sub(r"\.\d+", "", m.group(1)).replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
-
-
-def page_title(page: str) -> str:
-    m = re.search(r'property="og:title"\s+content="([^"]*)"', page)
-    t = H.unescape(m.group(1)) if m else ""
-    t = re.sub(r"\s+[-|–]\s+(Streetsblog New York City|Vital City|Manhattan Institute|Searchlight.*|Reboot Democracy.*)$", "", t)
-    return re.sub(r"^OPINION:\s*", "", t, flags=re.I).strip()
-
-
-def candidates(o: dict, now: datetime) -> list[str]:
-    text = get(o["url"])
-    if o["kind"] == "wp":
-        urls = [p["link"] for p in json.loads(text)]
-    elif o["kind"] == "feed":
-        urls = re.findall(r"<item>.*?<link>\s*(.*?)\s*</link>", text, re.S)
-    elif o["kind"] == "links":
-        urls = re.findall(o["match"], text)
-    else:
-        cut = (now - timedelta(days=LASTMOD_DAYS)).date().isoformat()
-        rows = []
-        for u in re.findall(r"<url>(.*?)</url>", text, re.S):
-            loc, mod = re.search(r"<loc>(.*?)</loc>", u), re.search(r"<lastmod>(.*?)</lastmod>", u)
-            if loc and mod and mod.group(1)[:10] >= cut and re.search(o["match"], loc.group(1)):
-                rows.append((mod.group(1), loc.group(1)))
-        urls = [u for _, u in sorted(rows, reverse=True)]
-        if len(urls) > MAX_PAGES:
-            print(f"Warning: {o['name']}: {len(urls)} recent pages, opening the newest {MAX_PAGES}.")
-    return list(dict.fromkeys(H.unescape(u) for u in urls))[:MAX_PAGES]
-
-
-def discover(o: dict, known: set[str], now: datetime) -> tuple[list[dict], str]:
-    try:
-        urls = [u for u in candidates(o, now) if key(u) not in known]
-    except Exception as e:  # noqa: BLE001
-        return [], f"{o['name']}: could not load ({str(e)[:120]})"
-    found, failed = [], 0
-    for u in urls:
-        try:
-            page = get(u)
-        except Exception:  # noqa: BLE001
-            failed += 1
-            continue
-        d = published(page)
-        if d and now - d <= timedelta(days=MAX_AGE_DAYS) and has_own_byline(page) and page_title(page):
-            found.append({"url": u, "title": page_title(page), "date": d, "outlet": o["name"]})
-    return found, f"{o['name']}: {len(urls)} page(s) checked, {failed} failed, {len(found)} by Tal"
-
-
 def from_publications(pubs: str) -> list[dict]:
     sec = pubs.split('<p class="section-label">Policy</p>', 1)[1].split("</section>", 1)[0]
     out = []
@@ -168,9 +70,9 @@ def from_publications(pubs: str) -> list[dict]:
         if not (t and o and links):
             print("Warning: could not read a publications entry:", re.sub(r"\s+", " ", it)[:90])
             continue
-        host = next((x["name"] for x in OUTLETS if x["host"] in links[-1]), re.sub(r"\s*\(.*\)", "", o.group(1)).strip())
+        name = re.sub(r"\s*\(.*\)", "", o.group(1)).strip().replace("Streetsblog NYC", "Streetsblog")
         out.append({"url": H.unescape(links[-1]), "title": H.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip(),
-                    "date": datetime.strptime(o.group(2), "%B %Y").replace(tzinfo=timezone.utc), "outlet": host})
+                    "date": datetime.strptime(o.group(2), "%B %Y").replace(tzinfo=timezone.utc), "outlet": name})
     return out
 
 
@@ -237,21 +139,11 @@ def add_row(page: str, a: dict) -> str:
 
 
 def main() -> int:
-    write = "--no-write" not in sys.argv
-    now = datetime.now(timezone.utc)
     page, pubs = WRITING.read_text(encoding="utf-8"), PUBS.read_text(encoding="utf-8")
     original = page
     listed = {key(u) for u in re.findall(r'href="(https?://[^"]+)"', page)}
-    known = listed | {key(u) for u in re.findall(r'href="(https?://[^"]+)"', pubs)}
-
-    with ThreadPoolExecutor(5) as ex:
-        results = list(ex.map(lambda o: discover(o, known, now), OUTLETS))
-    for _, note in results:
-        print(note)
-    articles = from_publications(pubs) + [a for found, _ in results for a in found]
     titles = {norm(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'class="archive-title"[^>]*>(.*?)</(?:a|span)>', page, re.S)}
-    todo = [a for a in articles if key(a["url"]) not in listed]
-
+    todo = [a for a in from_publications(pubs) if key(a["url"]) not in listed]
     bodies = feed_bodies() if todo else {}
     for a in sorted(todo, key=lambda x: x["date"]):
         slug = next((s for s, b in bodies.items() if is_companion(b, a["url"])), None)
@@ -266,12 +158,11 @@ def main() -> int:
             print(f"  + New outside article: {a['title']} ({a['outlet']})")
         page = new
         titles.add(norm(a["title"]))
-
     if page == original:
         print("No new outside articles.")
-    elif write:
+    elif "--no-write" not in sys.argv:
         WRITING.write_text(page, encoding="utf-8")
-    return 1 if all("could not load" in n for _, n in results) else 0
+    return 0
 
 
 if __name__ == "__main__":

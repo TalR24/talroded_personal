@@ -2,15 +2,16 @@
 # Refreshes the numbers embedded in the site's copy from their live sources
 # (data.nycuriosity.com, statecapacityecosystem.com), commits those
 # mechanical fixes, and opens or updates a GitHub issue listing anything
-# that needs a human (banned strings, stale descriptors, an outside article
-# with no publications entry). It also runs the post and outside-article syncs,
-# which sync_writing.yml runs daily. The other Substack surfaces are checked at
+# that needs a human (banned strings, stale descriptors, a failed
+# post sync). It also adds new Substack posts, and articles listed on the
+# publications page, to the writing page. Thursdays because Tal posts mostly
+# Monday to Wednesday (Dec 22 2026; it was Mondays before). The other Substack surfaces are checked at
 # the session sweep (python3 scripts/copy_check.py, no --ci).
 name: Copy check
 
 on:
   schedule:
-    - cron: "17 13 * * 1"   # Mondays 13:17 UTC
+    - cron: "17 13 * * 4"   # Thursdays 13:17 UTC
   workflow_dispatch:
 
 permissions:

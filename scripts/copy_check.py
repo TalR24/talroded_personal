@@ -9,8 +9,7 @@ Layer 2 of the copy-currency system (Sep 3 2026). What it does:
      profile_facts.json -> embedded_numbers, using each fact's display rule.
      These are mechanical and safe to commit unattended.
   2. Runs scripts/sync_posts.py (Substack posts) and scripts/sync_outside.py
-     (articles in other publications), then reconciles the post counts. Both
-     also run daily in sync_writing.yml.
+     (articles on the publications page), then reconciles the post counts.
   3. Scans every personal-site page (and, when reachable, the data site and
      State Capacity About pages, the Substack subscribe page and homepage
      links) for BANNED strings, stale descriptors, and em dashes in prose.
@@ -95,7 +94,7 @@ def refresh_numbers(facts: dict, log: list[str]) -> dict[str, int]:
     return live
 
 
-def sync_posts(write: bool, log: list[str]) -> None:
+def sync_posts(write: bool, log: list[str]) -> list[str]:
     """Run sync_posts.py to pull any new Substack posts into writing/index.html.
     The post COUNT is never read from Substack's API: the anonymous archive endpoint
     returns only ~23 recent posts (Sep 2026), so counts come from the
@@ -105,35 +104,25 @@ def sync_posts(write: bool, log: list[str]) -> None:
         if out.returncode != 0:
             # A crash used to be logged as "no new posts" (the Nov 2026 API shape change hid for days).
             last = (out.stderr or out.stdout).strip().splitlines()[-1:] or ["no output"]
-            log.append(f"- POST SYNC FAILED (exit {out.returncode}): {last[0][:200]}. New posts were NOT synced; fix scripts/sync_posts.py.")
-            return
+            return [f"Substack post sync failed: {last[0][:300]}"]
         added = len(re.findall(r"\+ New post:", out.stdout))
         log.append(f"- sync_posts.py added {added} new post(s) to writing/index.html" if added else "- sync_posts.py: no new posts")
     except Exception as e:  # noqa: BLE001
-        log.append(f"- post sync failed: {e}")
+        return [f"Substack post sync failed: {e}"]
+    return []
 
 
 def sync_outside(write: bool, log: list[str]) -> list[str]:
-    """Run sync_outside.py. Returns flags: outlets that would not load, and outside articles on the
-    writing page that publications/ does not list yet (they need a written summary)."""
-    flags: list[str] = []
+    """Run sync_outside.py: articles on publications/ that the writing page lacks. Returns flags."""
     try:
         out = subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_outside.py")] + ([] if write else ["--no-write"]),
-                             capture_output=True, text=True, timeout=600)
-        if out.returncode and "could not load" not in out.stdout:
-            flags.append("sync_outside.py crashed: " + ((out.stderr or "").strip().splitlines() or ["no output"])[-1][:200])
-        flags += [f"outside-article sync: {l}" for l in out.stdout.splitlines() if "could not load" in l]
-        log += [f"- sync_outside.py: {l.strip()}" for l in out.stdout.splitlines() if l.startswith("  + ")] or ["- sync_outside.py: no new outside articles"]
+                             capture_output=True, text=True, timeout=300)
     except Exception as e:  # noqa: BLE001
-        flags.append(f"outside-article sync failed: {e}")
-    html = (ROOT / "writing" / "index.html").read_text(encoding="utf-8")
-    html = html[html.index('id="archive"'):]
-    html = html[:html.find('<div class="archive-list"')]
-    pubs = (ROOT / "publications" / "index.html").read_text(encoding="utf-8")
-    for u in dict.fromkeys(re.findall(r'href="(https?://[^"]+)"', html)):
-        if "nycuriosity.com" not in u and u.rstrip("/") not in pubs:
-            flags.append(f"publications/index.html: no entry for the outside article {u} (needs a short summary)")
-    return flags
+        return [f"sync_outside.py failed: {e}"]
+    if out.returncode:
+        return ["sync_outside.py failed: " + ((out.stderr or "").strip().splitlines() or ["no output"])[-1][:200]]
+    log += [f"- sync_outside.py: {l.strip()}" for l in out.stdout.splitlines() if l.startswith("  + ")] or ["- sync_outside.py: no new outside articles"]
+    return []
 
 
 def count_archive() -> tuple[int, int]:
@@ -246,8 +235,7 @@ def main() -> int:
     facts = json.loads(FACTS.read_text(encoding="utf-8"))
     log: list[str] = []
 
-    sync_posts(write, log)
-    outside_flags = sync_outside(write, log)
+    sync_flags = sync_posts(write, log) + sync_outside(write, log)
     live = refresh_numbers(facts, log)
     live["archive_rows"], live["posts"] = count_archive()
 
@@ -260,7 +248,7 @@ def main() -> int:
         facts["numbers_observed"] = date.today().isoformat()
         FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    flags = outside_flags + scan_banned(facts, log) + scan_remote(facts, args.ci, log)
+    flags = sync_flags + scan_banned(facts, log) + scan_remote(facts, args.ci, log)
 
     lines = [f"# Copy check — {date.today().isoformat()}" + (" (CI)" if args.ci else " (local)"), ""]
     lines += ["## Live numbers", ""] + [f"- {k}: {v}" for k, v in sorted(live.items())] + [""]
