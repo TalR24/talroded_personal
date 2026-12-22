@@ -10,13 +10,13 @@ Last refreshed: Oct 3 2026
 |---|---|
 | `index.html` | Homepage: featured writing, projects grid, Person JSON-LD block |
 | `writing/` | NYCuriosity archive, 74 rows, filterable (see below) and paged 10 per page |
-| `research/` | Publications & Press (outside bylines, papers, talks). Nav label is "Publications & Press"; the URL stays `/research/` for link stability |
+| `publications/` | Publications & Press: press and interviews, outside articles, talks, papers. `research/` only redirects here |
 | `wiki/` | Resource wiki: an index plus 15 guides (career, data science, econ, grad school, GRE, public data, public policy, RA advice, civic tech, NYC civic resources, and more) |
 | `about/` | About page |
 | `resume/` | Resume page, linked from About only, not in the nav |
 | `services/` | NYCuriosity Studio (paid commissions): offering page, `thanks/`, and three `case-studies/` |
 | `assets/` | `style.css` (all shared styling), `brand.css` (brand tokens), `brand/` (wordmark SVGs) |
-| `scripts/` | `sync_posts.py`, `copy_check.py` |
+| `scripts/` | `sync_posts.py` (Substack posts), `sync_outside.py` (articles on the publications page), `copy_check.py` (runs both), `sync_impact.py` |
 | `profile_facts.json` | Source of truth for every public fact about Tal (see Copy currency) |
 | `copy_reports/` | Copy check outputs from local runs; gitignored since Dec 1 2026 (on disk only), `latest.md` is the newest |
 | `.github/workflows/` | `copy_check.yml` |
@@ -29,7 +29,7 @@ Resumes and application PDFs or HTML (`Roded_Resume*.pdf`, `resume_*.html`, `cov
 
 `writing/index.html` lists every NYCuriosity post as an `archive-item` row inside `<div class="archive-list" id="archive">`. The filter tabs are All, State Capacity, Infrastructure & Streets, Policy & Economics, Civic Tech, Community Board and Parks. Each row carries a `data-cat` token (several tokens are allowed). Categories mirror the post's Substack tags.
 
-New posts arrive through `scripts/sync_posts.py` (below). All Substack links use `https://www.nycuriosity.com`, never `nycuriosity.substack.com`.
+New Substack posts arrive weekly through `scripts/sync_posts.py` (below). Articles in other publications are added to `publications/` once Tal approves them, and `scripts/sync_outside.py` copies them to the writing page. All Substack links use `https://www.nycuriosity.com`, never `nycuriosity.substack.com`.
 
 ## SEO and LLM files
 
@@ -48,7 +48,7 @@ This regenerates the sitemap, `llms.txt` and the JSON-LD together. Run it after 
 `scripts/copy_check.py` compares the site against it:
 
 1. Refreshes live numbers (fiscal records, obligations, laws, State Capacity orgs) and rewrites every embedded number listed in `embedded_numbers` (for example the "View all 74 posts" link). These fixes are mechanical.
-2. Reconciles post counts through `sync_posts.py` (skipped with `--ci`, because Substack blocks GitHub Actions IPs).
+2. Adds new Substack posts (`sync_posts.py`) and articles from the publications page (`sync_outside.py`) to the writing page, then reconciles the post counts. A failed sync is flagged.
 3. Scans pages for banned strings, stale descriptors and em dashes. These are reported for a human, never auto-fixed.
 4. Writes `copy_reports/copy_check_YYYY-MM-DD.md` and `copy_reports/latest.md` (gitignored; the Action's report is in its run log, and flagged items go to the open `copy-check` issue).
 
@@ -58,7 +58,7 @@ Flags: `--ci`, `--strict` (exit 1 on prose flags), `--no-write` (report only).
 
 | Workflow | Schedule | What it does |
 |---|---|---|
-| `copy_check.yml` | Mondays 13:17 UTC (`17 13 * * 1`), plus manual dispatch | Runs `copy_check.py --ci`, commits number fixes and reports, opens or comments on a `copy-check` issue when `latest.md` has items needing a human |
+| `copy_check.yml` | Thursdays 13:17 UTC (`17 13 * * 4`), plus manual dispatch | Runs `copy_check.py --ci`, commits new writing rows and number fixes, opens or comments on a `copy-check` issue when `latest.md` has items needing a human |
 
 The monthly "Copy currency review" Claude routine (4th of each month) emails proposed copy edits for this and other sites. It is an input to `profile_facts.json` changes, not a workflow in this repo.
 
@@ -71,7 +71,7 @@ python3 scripts/copy_check.py --no-write   # report only
 cd ../data_website && python3 seo/build_sitemap.py --site personal   # sitemap + llms.txt + JSON-LD
 ```
 
-`sync_posts.py` reads the public Substack archive endpoint, which returns only a subset of posts, so it is safe only for inserting new posts at the top of the list. Never use it to count or regenerate the archive. After it runs, `git diff --name-only` should show `writing/index.html`; commit that path and push.
+`sync_posts.py` reads the public Substack archive endpoint and the RSS feed, which return only recent posts, so it is safe only for inserting new posts at the top of the list. Never use it to count or regenerate the archive. After it runs, `git diff --name-only` should show `writing/index.html`; commit that path and push.
 
 ## Site chrome and conventions
 
