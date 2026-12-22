@@ -38,6 +38,7 @@ except ImportError:
     sys.exit("requests is not installed. Run: pip install requests")
 
 API_URL      = "https://nycuriosity.substack.com/api/v1/archive?sort=new&limit=25"
+API_URL_2    = "https://www.nycuriosity.com/api/v1/archive?sort=new&limit=25"  # same data, custom domain
 FEED_URL     = "https://www.nycuriosity.com/feed"
 SITEMAP_URL  = "https://www.nycuriosity.com/sitemap.xml"
 WRITING_HTML = Path(__file__).parent.parent / "writing" / "index.html"
@@ -116,6 +117,26 @@ def format_date(date_str: str) -> str:
         return ""
 
 
+# Marks a row whose category was guessed from its title because the post's tags were
+# unreadable (the feed has none). recategorize() fixes it on the next run that sees the tags.
+GUESSED = ' data-guess="1"'
+
+
+def recategorize(html: str, posts: list[dict]) -> str:
+    for post in posts:
+        link, tags = (post.get("canonical_url") or "").strip(), post.get("postTags")
+        if not link or not tags:
+            continue
+        cat, label = categorize(post.get("title") or "", tags)
+        html, n = re.subn(
+            r'(<a class="archive-item" data-cat=")[^"]*(" href="' + re.escape(link) + r'"[^>]*?)' + GUESSED
+            + r'(>.*?<span class="archive-tag">)[^<]*(</span>)',
+            lambda m: m.group(1) + cat + m.group(2) + m.group(3) + label + m.group(4), html, count=1, flags=re.S)
+        if n:
+            print(f"  ~ Category set from Substack tags: {post.get('title')}")
+    return html
+
+
 # ── HTML entry builder ───────────────────────────────────────────────────────
 def build_entry(link: str, title: str, date_str: str, post_tags=None) -> str:
     cat_id, cat_label = categorize(title, post_tags)
@@ -123,7 +144,7 @@ def build_entry(link: str, title: str, date_str: str, post_tags=None) -> str:
     safe_title = html_lib.escape(title)
     return (
         f'        <a class="archive-item" data-cat="{cat_id}" '
-        f'href="{link}" target="_blank" rel="noopener">\n'
+        f'href="{link}" target="_blank" rel="noopener"{"" if post_tags else GUESSED}>\n'
         f'          <span class="archive-item-date">{date_fmt}</span>\n'
         f'          <span class="archive-title">{safe_title}</span>\n'
         f'          <span class="archive-tag">{cat_label}</span>\n'
@@ -179,7 +200,10 @@ def main() -> None:
     # Fetch posts via Substack JSON API
     print(f"Fetching {API_URL} …")
     try:
-        posts = fetch(API_URL, "application/json").json()
+        try:
+            posts = fetch(API_URL, "application/json", tries=2).json()
+        except Exception:
+            posts = fetch(API_URL_2, "application/json", tries=2).json()
     except Exception as e:
         print(f"Warning: archive API unavailable ({e}); using the RSS feed only.")
         posts = []
@@ -203,7 +227,10 @@ def main() -> None:
     posts = sorted(posts + extra, key=lambda p: p.get("post_date") or "", reverse=True)
 
     # Read current HTML
-    html = WRITING_HTML.read_text(encoding="utf-8")
+    on_disk = WRITING_HTML.read_text(encoding="utf-8")
+    html = recategorize(on_disk, posts)
+    if html != on_disk and "--no-write" not in sys.argv:
+        WRITING_HTML.write_text(html, encoding="utf-8")
 
     # Find new posts (not yet in the HTML)
     new_entries = []
