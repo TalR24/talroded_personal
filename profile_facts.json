@@ -356,13 +356,15 @@
     "substack_about": {
       "url": "https://www.nycuriosity.com/about",
       "ci": false,
-      "note": "edited in Substack settings, no API found; updated by Tal Sep 3 2026",
+      "note": "change one phrase with substack_posts/social_posting/update_about_byline.py (dry run first, Tal approves); last updated Dec 24 2026",
       "copy_rules": [
         "No employer or education history here (that lives on the personal site and LinkedIn).",
         "Do not add the Wagner co-chair role here.",
         "State Capacity co-organizers are NOT named here; Tal wrote 'with other passionate civic technologists'.",
         "Ends with a feedback link and the Studio paragraph.",
-        "Byline sentence names: Manhattan Institute, Streetsblog NYC, Vital City, Searchlight, Reboot Democracy (Tal, Dec 8 2026)."
+        "Byline sentence names: Manhattan Institute, Streetsblog NYC, Vital City, Searchlight, Reboot Democracy (Tal, Dec 8 2026).",
+    "Resolution count is rounded, 'more than 50,000' (Tal, Dec 24 2026): flag it only when the live count passes the next 10,000.",
+    "Resume page: press coverage names only The City Reporter; Tal declined adding EV Grieve (Dec 24 2026), do not propose it again."
       ]
     },
     "sce_about": {
