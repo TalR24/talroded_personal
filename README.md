@@ -21,7 +21,7 @@ Last refreshed: Oct 3 2026
 | `copy_reports/` | Copy check outputs from local runs; gitignored since Dec 1 2026 (on disk only), `latest.md` is the newest |
 | `.github/workflows/` | `copy_check.yml` |
 | `.claude/skills/` | `sync-nycuriosity.md`, the post sync workflow for Claude Code |
-| root files | `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, `og_card.png` (1200×630 link preview), favicons, logo and photo images |
+| root files | `CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, `og_card.png` (1200×630 link preview), `favicon.svg`, `apple-touch-icon.png`, `website_logo.png`, `profile_pic_260.jpg` (home page portrait), `tal_govtech_2026_conference_pic.png` and `tal_govtech_2026_conference_pic.webp` (speaking photo) |
 
 Resumes and application PDFs or HTML (`Roded_Resume*.pdf`, `resume_*.html`, `cover_letter_*`) are listed in `.gitignore` and stay out of the public repo.
 
