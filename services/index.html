@@ -19,13 +19,12 @@
   <meta name="twitter:image" content="https://talroded.nycuriosity.com/services/og_card_studio.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <link rel="stylesheet" href="../assets/style.css?v=14">
   <style>
     /* studio badge on the hero */
     .svc-badge {
       display: inline-flex; align-items: center; gap: 7px;
-      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.09em; color: var(--blue);
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: var(--blue);
       background: var(--blue-light); border: 1px solid var(--blue-mid);
       border-radius: var(--b-radius-pill); padding: 5px 13px; margin-bottom: 4px;
     }
@@ -68,13 +67,13 @@
     .svc-card:nth-child(3n+3) .svc-ico { background: var(--b-brown); color: var(--b-surface); }
     .svc-card.feature .svc-ico { background: var(--blue); color: var(--b-surface); }
     .svc-flag {
-      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--blue); margin-bottom: 8px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.02em; color: var(--blue); margin-bottom: 8px;
     }
     .svc-card h3 { font-family: var(--b-display); font-size: 1.06rem; font-weight: 500; color: var(--text); letter-spacing: -0.01em; margin-bottom: 8px; }
     .svc-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
     .svc-ex { font-size: 0.82rem; color: var(--text-mid); line-height: 1.55; margin-top: 10px; }
-    .svc-ex b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); display: block; margin-bottom: 2px; }
+    .svc-ex b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; color: var(--blue); display: block; margin-bottom: 2px; }
     .svc-meta { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .svc-turn { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--text-faint); }
     .svc-req { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
@@ -89,7 +88,7 @@
 
     /* independence callout */
     .svc-independence {
-      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow-sm);
     }
     .svc-independence h3 { font-family: var(--b-display); font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 12px; }
@@ -115,7 +114,7 @@
       transition: border-color 0.18s, box-shadow 0.18s, transform 0.15s;
     }
     .svc-proof a:hover { border-color: var(--blue-mid); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .svc-proof .lab { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
+    .svc-proof .lab { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; color: var(--blue); }
     .svc-proof .ti { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; font-weight: 700; color: var(--text); }
     .svc-proof .de { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
     .svc-proof .go { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--blue); margin-top: auto; }
@@ -249,7 +248,7 @@
       </p>
       <div class="svc-creds" style="margin-top:18px">
         <span class="svc-cred">Data Scientist <span>at LinkedIn</span></span>
-        <span class="svc-cred">Previously <span>Federal Reserve Bank of Philadelphia · Accenture Research · Starbucks</span></span>
+        <span class="svc-cred">Previously <span>Federal Reserve Bank of Philadelphia, Accenture Research, and Starbucks</span></span>
         <span class="svc-cred">Affiliate Researcher <span>MIT FutureTech</span></span>
         <span class="svc-cred">Appointed member <span>Manhattan Community Board 3</span></span>
       </div>
@@ -271,7 +270,7 @@
 
         <div class="svc-card feature">
           <div class="svc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-          <div class="svc-flag">Signature Offering</div>
+          <div class="svc-flag">Signature offering</div>
           <h3>Interactive Dashboards &amp; Tools</h3>
           <p>Custom, interactive dashboards and data explorers, like the ones on <a href="https://data.nycuriosity.com" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-mid)">data.nycuriosity.com</a>. Built to make your data legible to a board, a funder, or the public, with a clean pipeline and documentation behind it.</p>
           <p class="svc-ex"><b>From my published work</b>The <a href="/services/case-studies/legislation-trackers/" style="color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-mid)">NYC Council Legislation Trackers</a>: what each of the 2,183 local laws enacted since 2014 costs, requires of city agencies, and allows them to do.</p>
@@ -508,7 +507,7 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
       Support my work
     </a>
-    <span class="footer-copy">© Tal Roded · 2026</span>
+    <span class="footer-copy">© 2026 Tal Roded</span>
   </div>
 </footer>
 

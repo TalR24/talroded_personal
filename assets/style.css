@@ -194,8 +194,7 @@ header {
   font-family: var(--b-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: var(--b-tangerine-deep);
   display: flex;
   align-items: center;
@@ -257,8 +256,7 @@ header {
   font-family: var(--b-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 8px;
 }
 .project-name {
@@ -317,8 +315,7 @@ header {
   font-family: var(--b-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--blue);
   background: var(--blue-light);
   border: 1px solid var(--blue-mid);
@@ -488,8 +485,7 @@ footer {
   font-family: var(--b-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: var(--b-tangerine-deep);
   margin-bottom: 10px;
 }
@@ -582,12 +578,11 @@ main {
   padding: 16px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--blue-mid);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  transition: border-left-color 0.2s;
+  transition: border-color 0.2s;
 }
-.pub-item:hover { border-left-color: var(--blue); }
+.pub-item:hover { border-color: var(--blue-mid); }
 .pub-title { font-size: 0.9rem; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 5px; }
 .pub-meta { font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
 .pub-meta em { color: var(--blue); font-style: normal; font-weight: 500; }
@@ -687,8 +682,7 @@ main {
   font-family: var(--b-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--text-faint);
   margin-bottom: 12px;
 }
@@ -779,8 +773,7 @@ main {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-faint);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 4px;
 }
 .wiki-hub-title {
@@ -929,3 +922,10 @@ a.filter-btn { display: inline-flex; align-items: center; text-decoration: none;
 @media (max-width: 600px) {
   .resume-contact a, .svc-cited a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ── META PARTS (Dec 26 2026) ────────────────────────────────
+   Parts of a meta line (outlet, place, date) sit apart by a gap,
+   never joined by a separator character (brand §9c rule 15). */
+.meta-parts { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; }
+.pub-meta .meta-parts { margin-bottom: 4px; }
+.pub-meta a + a { margin-left: 14px; }

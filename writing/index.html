@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://talroded.nycuriosity.com/og_card.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <link rel="stylesheet" href="../assets/style.css?v=14">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7b12558fa0be4d9eb5256c14aa79df1d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -625,7 +625,7 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
       Support my work
     </a>
-    <span class="footer-copy">© Tal Roded · 2026</span>
+    <span class="footer-copy">© 2026 Tal Roded</span>
   </div>
 </footer>
 
@@ -635,6 +635,18 @@
   const pager = document.getElementById('archive-pager');
   const PAGE_SIZE = 10;
   let activeFilter = 'all', currentPage = 1;
+  // The topic and page live in the URL, so a view can be shared and survives a refresh.
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('topic') && Array.from(filters).some(b => b.dataset.filter === qs.get('topic'))) activeFilter = qs.get('topic');
+  if (parseInt(qs.get('page'), 10) > 0) currentPage = parseInt(qs.get('page'), 10);
+  filters.forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+  function writeUrl() {
+    const q = new URLSearchParams();
+    if (activeFilter !== 'all') q.set('topic', activeFilter);
+    if (currentPage > 1) q.set('page', currentPage);
+    const str = q.toString();
+    history.replaceState(null, '', location.pathname + (str ? '?' + str : ''));
+  }
 
   function visibleItems() {
     return items.filter(it => activeFilter === 'all' || (it.dataset.cat || '').split(/\s+/).includes(activeFilter));
@@ -655,6 +667,7 @@
     }
     pager.innerHTML = html;
     pager.style.display = pages > 1 ? 'flex' : 'none';
+    writeUrl();
   }
   pager.addEventListener('click', e => {
     const b = e.target.closest('.filter-btn');
