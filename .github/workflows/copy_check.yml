@@ -35,6 +35,16 @@ jobs:
       - name: Run copy check
         run: python3 scripts/copy_check.py --ci
 
+      - name: Rebuild llms.txt from the refreshed pages
+        # llms.txt repeats each page's meta description, so a refreshed number
+        # leaves it stale (Dec 29 2026: 45,923 stayed there for two weeks after
+        # the page said 50,505). The builder lives in the public data site repo
+        # and uses only the standard library.
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/TalR24/nycur-data-website.git "$RUNNER_TEMP/data_site"
+          git -C "$RUNNER_TEMP/data_site" sparse-checkout set seo shared
+          python3 "$RUNNER_TEMP/data_site/seo/build_llms_txt.py" --site personal --repo "$GITHUB_WORKSPACE"
+
       - name: Commit number fixes
         # copy_reports/ is gitignored (reports stay on the runner; the job log
         # and the issue step below carry them), so it is not staged here.
@@ -42,7 +52,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Every tracked page the check rewrote (a fixed list missed services/case-studies/, Dec 9 2026).
-          git add -u -- '*.html' profile_facts.json
+          git add -u -- '*.html' profile_facts.json llms.txt
           if git diff --staged --quiet; then
             echo "No changes."
           else
