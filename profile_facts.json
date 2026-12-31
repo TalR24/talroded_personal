@@ -177,14 +177,14 @@
       "display": "exact"
     },
     "duties": {
-      "value": 8370,
+      "value": 8310,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/obligations.json",
       "path": "obligation_count",
       "display": "floor100plus",
       "note": "obligations.json counts duties only since the Sep 2026 powers split"
     },
     "powers": {
-      "value": 1759,
+      "value": 1744,
       "source": "https://data.nycuriosity.com/tools/legislation/implementation/data/powers.json",
       "path": "power_count",
       "display": "floor100plus"
@@ -383,7 +383,7 @@
       "note": "the People card at the foot of the About page; set Sep 3 2026"
     }
   },
-  "numbers_observed": "2026-12-29",
+  "numbers_observed": "2026-12-31",
   "talks": [
     {
       "title": "Urban Data Science Fits Around a Corporate Day Job",
